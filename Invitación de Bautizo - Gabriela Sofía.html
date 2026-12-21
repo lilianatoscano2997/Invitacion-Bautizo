@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bautizo de Gabriela Sofía</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        crema: '#FAF6F0',
+                        'rosa-palo': '#E6C2BF',
+                        'rosa-empolvado': '#C99794',
+                        'verde-salvia': '#8FA89B',
+                        'verde-oscuro': '#5E786A',
+                        lavanda: '#C8B8D8',
+                        dorado: '#C5A059',
+                        'dorado-claro': '#E2C992',
+                        'texto-oscuro': '#4A403A',
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        body: ['"Lora"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo suave con textura sutil de acuarela pastel */
+        body {
+            background-color: #FAF6F0;
+            background-image: 
+                radial-gradient(at 10% 10%, rgba(230, 194, 191, 0.28) 0px, transparent 50%),
+                radial-gradient(at 90% 15%, rgba(143, 168, 155, 0.22) 0px, transparent 50%),
+                radial-gradient(at 80% 85%, rgba(200, 184, 216, 0.25) 0px, transparent 50%),
+                radial-gradient(at 15% 85%, rgba(226, 201, 146, 0.22) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: #4A403A;
+            overflow-x: hidden;
+        }
+
+        /* Animación 3D del Sobre */
+        .envelope-scene {
+            perspective: 1200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 440px;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 340px;
+            height: 230px;
+            cursor: pointer;
+            transition: transform 0.6s ease;
+        }
+
+        @media (min-width: 640px) {
+            .envelope-wrapper {
+                width: 440px;
+                height: 290px;
+            }
+        }
+
+        .envelope-wrapper:not(.open):hover {
+            transform: translateY(-6px);
+        }
+
+        /* Parte trasera del sobre */
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, #F3EAE0, #E8DCCF);
+            border-radius: 10px;
+            box-shadow: 0 20px 45px rgba(74, 64, 58, 0.14);
+            border: 1px solid rgba(197, 160, 89, 0.25);
+            z-index: 1;
+        }
+
+        /* Tarjeta interior que se desliza */
+        .envelope-card {
+            position: absolute;
+            left: 5%;
+            right: 5%;
+            bottom: 8px;
+            height: 92%;
+            background: #FFFCF8;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(197, 160, 89, 0.35);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 16px;
+            transition: transform 0.9s cubic-bezier(0.34, 1.3, 0.64, 1), opacity 0.6s ease;
+            transform: translateY(0);
+        }
+
+        .envelope-wrapper.open .envelope-card {
+            transform: translateY(-130px) scale(1.03);
+            z-index: 5;
+        }
+
+        /* Solapa frontal izquierda y derecha */
+        .envelope-pocket {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .envelope-pocket::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #EFE4D8 0%, #E5D7C7 100%);
+            clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .envelope-pocket::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #F6EFE6 0%, #EADFD2 100%);
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Solapa superior animada en 3D */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 58%;
+            background: linear-gradient(180deg, #F5ECE2 0%, #E6D7C5 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s ease;
+            z-index: 4;
+            filter: drop-shadow(0 4px 6px rgba(74, 64, 58, 0.12));
+        }
+
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        /* Sello de cera dorado */
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #EBD5A0, #C5A059 60%, #9E7B3B 100%);
+            box-shadow: 
+                0 6px 14px rgba(100, 75, 30, 0.38),
+                inset 0 2px 4px rgba(255, 255, 255, 0.55),
+                inset 0 -3px 6px rgba(90, 65, 20, 0.45);
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed rgba(255, 255, 255, 0.45);
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            animation: gentlePulse 2.8s infinite ease-in-out;
+        }
+
+        .wax-seal::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border-radius: 50%;
+            border: 1px solid rgba(110, 82, 30, 0.4);
+        }
+
+        .envelope-wrapper.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+            pointer-events: none;
+            animation: none;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.06); }
+        }
+
+        /* Animación de entrada para la tarjeta abierta */
+        .fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Borde ornamental interior de la tarjeta */
+        .card-inner-border {
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            outline: 1px solid rgba(197, 160, 89, 0.25);
+            outline-offset: -7px;
+        }
+
+        /* Scrollbar sutil */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D9C8B8;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C5A059;
+        }
+    </style>
+</head>
+<body class="font-body antialiased min-h-screen flex flex-col items-center justify-between py-8 px-4 sm:px-6">
+
+    <!-- Notificación Toast Flotante -->
+    <div id="toast" class="fixed top-6 right-6 z-50 transform translate-x-[130%] transition-transform duration-500 ease-out max-w-sm">
+        <div class="bg-[#FFFCF8] border border-dorado/40 shadow-xl rounded-2xl p-4 flex items-start gap-3">
+            <div id="toast-icon" class="mt-0.5 text-verde-oscuro"></div>
+            <div>
+                <h4 id="toast-title" class="font-serif font-semibold text-texto-oscuro text-sm"></h4>
+                <p id="toast-message" class="text-xs text-texto-oscuro/80 mt-0.5 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor Principal -->
+    <main class="w-full max-w-2xl mx-auto flex flex-col items-center flex-1 justify-center">
+
+        <!-- SECCIÓN 1: SOBRE CERRADO (ANIMACIÓN 3D) -->
+        <section id="envelope-section" class="envelope-scene w-full py-10">
+            <div class="text-center mb-8 sm:mb-10">
+                <p class="text-xs uppercase tracking-[0.28em] text-dorado font-semibold mb-2">Invitación Especial</p>
+                <h1 class="font-script text-4xl sm:text-5xl text-texto-oscuro">Gabriela Sofía</h1>
+            </div>
+
+            <div id="envelope" class="envelope-wrapper" role="button" aria-label="Abrir sobre de invitación" tabindex="0">
+                <div class="envelope-back"></div>
+
+                <!-- Vista previa de la tarjeta saliendo del sobre -->
+                <div class="envelope-card overflow-hidden p-0">
+                    <img src="invitacion.jpg" alt="Invitación de Bautizo de Gabriela Sofía" class="w-full h-full object-contain rounded-lg">
+                </div>
+
+                <!-- Bolsillo frontal -->
+                <div class="envelope-pocket"></div>
+
+                <!-- Solapa superior -->
+                <div class="envelope-flap"></div>
+
+                <!-- Sello de cera dorado con paloma de bautismo -->
+                <div class="wax-seal" id="wax-seal" aria-label="Sello de cera con paloma de bautismo">
+                    <svg class="w-9 h-9 text-[#FFFDF7] drop-shadow-sm" viewBox="0 0 64 64" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Paloma de bautismo en vuelo (minimalista) -->
+                        <path d="M51.5 23.2c-1.8-.3-3.5.3-4.8 1.4-2.5-5.6-7.6-10.3-14.2-12.5-1.1-.4-2.1.6-1.7 1.7 1.2 3.3 1.5 6.8.9 10.1-3.8-4.7-9.6-7.6-16.1-7.8-1.2 0-1.9 1.3-1.2 2.3 3.4 4.9 4.9 10.9 4.2 16.9-.1.8.6 1.5 1.4 1.4 4.1-.6 8-2.4 11.1-5.1-.5 3.1-1.9 6-4.1 8.3-.7.8-.2 2.1.9 2.2 6.8.7 13.7-2.2 17.9-7.8 1.3-1.7 2.3-3.6 2.9-5.6 1.8-.3 3.6-1.1 5-2.3.9-.7.6-2.2-.5-2.6-.5-.2-1.1-.4-1.7-.6z"/>
+                        <!-- Ramita de olivo minimalista -->
+                        <path d="M50.5 27.8c2.6 1.1 4.9 2.8 6.6 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.9"/>
+                        <circle cx="55.2" cy="30.2" r="1.2" opacity="0.9"/>
+                        <circle cx="57.4" cy="32.5" r="1.1" opacity="0.9"/>
+                    </svg>
+                </div>
+            </div>
+
+            <p id="tap-hint" class="mt-8 text-xs sm:text-sm text-texto-oscuro/70 italic tracking-wide animate-pulse flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-dorado"></i>
+                Toca el sello para abrir la invitación
+            </p>
+        </section>
+
+        <!-- SECCIÓN 2: INVITACIÓN ABIERTA Y RSVP -->
+        <section id="invitation-section" class="hidden w-full flex-col items-center fade-in-up">
+
+            <!-- Tarjeta de Invitación -->
+            <div class="relative w-full max-w-lg bg-[#FFFCF8] rounded-3xl shadow-[0_20px_50px_rgba(74,64,58,0.12)] p-2.5 sm:p-3.5 border border-dorado/30 overflow-hidden">
+                <img 
+                    src="invitacion.jpg" 
+                    alt="Invitación de Bautizo de Gabriela Sofía - Domingo 3 de enero de 2027, 2:00 pm, Iglesia San Pedro Claver" 
+                    class="w-full h-auto block rounded-2xl object-contain mx-auto"
+                    onerror="this.onerror=null; this.src='https://placehold.co/800x1100/FAF6F0/4A403A?text=Bautizo+de+Gabriela+Sof%C3%ADa';"
+                >
+            </div>
+
+            <!-- Botón para volver a guardar el sobre -->
+            <button id="close-envelope-btn" class="mt-4 inline-flex items-center gap-1.5 text-xs text-texto-oscuro/65 hover:text-dorado transition-colors py-2 px-3 rounded-full">
+                <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                Volver a guardar en el sobre
+            </button>
+
+            <!-- SECCIÓN 3: BOTONES DE RSVP -->
+            <div class="w-full max-w-lg mt-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <button id="btn-confirmar" class="flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-verde-salvia hover:bg-verde-oscuro text-white font-serif font-medium tracking-wide shadow-md hover:shadow-lg transition-all duration-300 border border-dorado/30">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        Confirmar asistencia
+                    </button>
+                    <button id="btn-declinar" class="flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-rosa-palo/70 hover:bg-rosa-empolvado text-texto-oscuro hover:text-white font-serif font-medium tracking-wide shadow-sm hover:shadow-md transition-all duration-300 border border-rosa-empolvado/40">
+                        <i data-lucide="x-circle" class="w-4 h-4"></i>
+                        No podré asistir
+                    </button>
+                </div>
+
+                <!-- Formulario Compacto de RSVP -->
+                <div id="rsvp-form-container" class="hidden mt-5 bg-[#FFFCF8] border border-dorado/30 rounded-2xl p-5 sm:p-6 shadow-lg fade-in-up">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 id="rsvp-form-title" class="font-serif text-lg font-semibold text-texto-oscuro">Confirmar asistencia</h3>
+                        <button id="close-rsvp-form" class="text-texto-oscuro/40 hover:text-texto-oscuro transition-colors p-1">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <form id="rsvp-form" class="space-y-4">
+                        <input type="hidden" id="rsvp-status" value="confirmado">
+
+                        <div>
+                            <label for="guest-name" class="block text-xs uppercase tracking-wider text-texto-oscuro/70 font-semibold mb-1.5">Nombre completo *</label>
+                            <input type="text" id="guest-name" required placeholder="Ej. Familia Pérez Gómez" class="w-full px-4 py-2.5 rounded-xl bg-crema/60 border border-dorado/30 focus:border-dorado focus:outline-none focus:ring-2 focus:ring-dorado/20 text-sm text-texto-oscuro transition-all">
+                        </div>
+
+                        <div id="companions-field">
+                            <label for="guest-count" class="block text-xs uppercase tracking-wider text-texto-oscuro/70 font-semibold mb-1.5">Total de asistentes (incluyéndote)</label>
+                            <input type="number" id="guest-count" min="1" max="15" value="1" class="w-full px-4 py-2.5 rounded-xl bg-crema/60 border border-dorado/30 focus:border-dorado focus:outline-none focus:ring-2 focus:ring-dorado/20 text-sm text-texto-oscuro transition-all">
+                        </div>
+
+                        <div>
+                            <label for="guest-message" class="block text-xs uppercase tracking-wider text-texto-oscuro/70 font-semibold mb-1.5">Mensaje opcional para Gabriela Sofía</label>
+                            <textarea id="guest-message" rows="2" placeholder="Escribe un bonito deseo o comentario..." class="w-full px-4 py-2.5 rounded-xl bg-crema/60 border border-dorado/30 focus:border-dorado focus:outline-none focus:ring-2 focus:ring-dorado/20 text-sm text-texto-oscuro transition-all resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" id="rsvp-submit-btn" class="w-full py-3 rounded-xl bg-dorado hover:bg-[#B08D4A] text-white font-serif font-medium tracking-wide shadow-sm transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Enviar respuesta
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 4: PANEL DE ADMINISTRADOR / LISTADO Y ENVÍO A GMAIL -->
+            <div class="w-full max-w-lg mt-10 border-t border-dorado/20 pt-5">
+                <button id="toggle-admin-btn" class="mx-auto flex items-center gap-2 text-xs text-texto-oscuro/60 hover:text-dorado transition-colors py-2 px-4 rounded-full">
+                    <i data-lucide="list-checks" class="w-4 h-4"></i>
+                    <span>Ver listado de respuestas / Administrador</span>
+                    <i data-lucide="chevron-down" id="admin-chevron" class="w-3.5 h-3.5 transition-transform duration-300"></i>
+                </button>
+
+                <div id="admin-panel" class="hidden mt-4 bg-[#FFFCF8] border border-dorado/25 rounded-2xl p-5 shadow-md space-y-5">
+                    
+                    <!-- Resumen Numérico -->
+                    <div class="grid grid-cols-3 gap-2.5 text-center">
+                        <div class="bg-verde-salvia/15 border border-verde-salvia/30 rounded-xl p-3">
+                            <p id="stat-confirmados" class="font-serif text-2xl font-semibold text-verde-oscuro">0</p>
+                            <p class="text-[11px] text-texto-oscuro/70 uppercase tracking-wide mt-0.5">Confirmados</p>
+                        </div>
+                        <div class="bg-rosa-palo/25 border border-rosa-empolvado/30 rounded-xl p-3">
+                            <p id="stat-declinados" class="font-serif text-2xl font-semibold text-rosa-empolvado">0</p>
+                            <p class="text-[11px] text-texto-oscuro/70 uppercase tracking-wide mt-0.5">No asisten</p>
+                        </div>
+                        <div class="bg-dorado/10 border border-dorado/30 rounded-xl p-3">
+                            <p id="stat-personas" class="font-serif text-2xl font-semibold text-dorado">0</p>
+                            <p class="text-[11px] text-texto-oscuro/70 uppercase tracking-wide mt-0.5">Total Personas</p>
+                        </div>
+                    </div>
+
+                    <!-- Envío a Gmail y Copiar -->
+                    <div class="bg-crema/70 rounded-xl p-4 border border-dorado/20 space-y-3">
+                        <label for="admin-email" class="block text-xs font-semibold text-texto-oscuro/80">
+                            Correo Gmail destino (opcional):
+                        </label>
+                        <input type="email" id="admin-email" placeholder="ejemplo@gmail.com" class="w-full px-3.5 py-2 rounded-lg bg-white border border-dorado/30 focus:border-dorado focus:outline-none text-sm text-texto-oscuro">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button id="btn-send-gmail" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-dorado hover:bg-[#B08D4A] text-white text-xs font-medium transition-colors shadow-sm">
+                                <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                                Enviar listado a mi Gmail
+                            </button>
+                            <button id="btn-copy-list" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-white hover:bg-crema text-texto-oscuro border border-dorado/30 text-xs font-medium transition-colors shadow-sm">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                Copiar listado
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Lista detallada -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2.5">
+                            <h4 class="font-serif text-sm font-semibold text-texto-oscuro">Respuestas guardadas</h4>
+                            <button id="btn-clear-all" class="text-[11px] text-rosa-empolvado hover:text-red-500 transition-colors hidden">
+                                Limpiar lista
+                            </button>
+                        </div>
+                        <div id="rsvp-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                            <!-- Se llena dinámicamente con JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de página discreto -->
+    <footer class="mt-8 text-center text-[11px] text-texto-oscuro/45">
+        Con amor · Bautizo de Gabriela Sofía · 2027
+    </footer>
+
+    <script>
+        // Inicializar iconos Lucide
+        lucide.createIcons();
+
+        // Referencias DOM
+        const envelopeSection = document.getElementById('envelope-section');
+        const invitationSection = document.getElementById('invitation-section');
+        const envelope = document.getElementById('envelope');
+        const closeEnvelopeBtn = document.getElementById('close-envelope-btn');
+
+        const btnConfirmar = document.getElementById('btn-confirmar');
+        const btnDeclinar = document.getElementById('btn-declinar');
+        const rsvpFormContainer = document.getElementById('rsvp-form-container');
+        const closeRsvpForm = document.getElementById('close-rsvp-form');
+        const rsvpForm = document.getElementById('rsvp-form');
+        const rsvpFormTitle = document.getElementById('rsvp-form-title');
+        const rsvpStatusInput = document.getElementById('rsvp-status');
+        const companionsField = document.getElementById('companions-field');
+        const guestNameInput = document.getElementById('guest-name');
+        const guestCountInput = document.getElementById('guest-count');
+        const guestMessageInput = document.getElementById('guest-message');
+
+        const toggleAdminBtn = document.getElementById('toggle-admin-btn');
+        const adminPanel = document.getElementById('admin-panel');
+        const adminChevron = document.getElementById('admin-chevron');
+        const rsvpListEl = document.getElementById('rsvp-list');
+        const statConfirmados = document.getElementById('stat-confirmados');
+        const statDeclinados = document.getElementById('stat-declinados');
+        const statPersonas = document.getElementById('stat-personas');
+        const adminEmailInput = document.getElementById('admin-email');
+        const btnSendGmail = document.getElementById('btn-send-gmail');
+        const btnCopyList = document.getElementById('btn-copy-list');
+        const btnClearAll = document.getElementById('btn-clear-all');
+
+        const STORAGE_KEY = 'bautizo_gabriela_sofia_rsvp';
+
+        // Cargar datos de localStorage
+        function getResponses() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveResponses(list) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        }
+
+        // Notificación elegante (sin alert())
+        let toastTimeout;
+        function showToast(title, message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastTitle = document.getElementById('toast-title');
+            const toastMessage = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+
+            if (type === 'success') {
+                toastIcon.innerHTML = '<i data-lucide="check-circle-2" class="w-5 h-5 text-verde-oscuro"></i>';
+            } else if (type === 'info') {
+                toastIcon.innerHTML = '<i data-lucide="heart" class="w-5 h-5 text-rosa-empolvado"></i>';
+            } else {
+                toastIcon.innerHTML = '<i data-lucide="sparkles" class="w-5 h-5 text-dorado"></i>';
+            }
+            lucide.createIcons();
+
+            toast.classList.remove('translate-x-[130%]');
+            toast.classList.add('translate-x-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-x-0');
+                toast.classList.add('translate-x-[130%]');
+            }, 4000);
+        }
+
+        // Lógica de apertura del sobre
+        function openEnvelope() {
+            if (envelope.classList.contains('open')) return;
+            envelope.classList.add('open');
+
+            setTimeout(() => {
+                envelopeSection.classList.add('hidden');
+                invitationSection.classList.remove('hidden');
+                invitationSection.classList.add('flex');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 1050);
+        }
+
+        envelope.addEventListener('click', openEnvelope);
+        envelope.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openEnvelope();
+            }
+        });
+
+        // Volver a cerrar/guardar el sobre
+        closeEnvelopeBtn.addEventListener('click', () => {
+            invitationSection.classList.add('hidden');
+            invitationSection.classList.remove('flex');
+            envelopeSection.classList.remove('hidden');
+            envelope.classList.remove('open');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Abrir formulario RSVP según el botón
+        btnConfirmar.addEventListener('click', () => {
+            rsvpStatusInput.value = 'confirmado';
+            rsvpFormTitle.textContent = 'Confirmar asistencia';
+            companionsField.classList.remove('hidden');
+            guestCountInput.required = true;
+            rsvpFormContainer.classList.remove('hidden');
+            guestNameInput.focus();
+        });
+
+        btnDeclinar.addEventListener('click', () => {
+            rsvpStatusInput.value = 'declinado';
+            rsvpFormTitle.textContent = 'No podré asistir';
+            companionsField.classList.add('hidden');
+            guestCountInput.required = false;
+            rsvpFormContainer.classList.remove('hidden');
+            guestNameInput.focus();
+        });
+
+        closeRsvpForm.addEventListener('click', () => {
+            rsvpFormContainer.classList.add('hidden');
+        });
+
+        // Enviar respuesta RSVP
+        rsvpForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = guestNameInput.value.trim();
+            if (!name) return;
+
+            const status = rsvpStatusInput.value;
+            const count = status === 'confirmado' ? Math.max(1, parseInt(guestCountInput.value, 10) || 1) : 0;
+            const message = guestMessageInput.value.trim();
+
+            const entry = {
+                id: Date.now(),
+                name,
+                status,
+                count,
+                message,
+                date: new Date().toLocaleDateString('es-ES', {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            };
+
+            const list = getResponses();
+            list.unshift(entry);
+            saveResponses(list);
+            renderAdminList();
+
+            rsvpForm.reset();
+            guestCountInput.value = '1';
+            rsvpFormContainer.classList.add('hidden');
+
+            if (status === 'confirmado') {
+                showToast(
+                    '¡Gracias por confirmar!',
+                    `Qué alegría contar con ${name} (${count} ${count === 1 ? 'persona' : 'personas'}) en el bautizo de Gabriela Sofía.`,
+                    'success'
+                );
+            } else {
+                showToast(
+                    'Gracias por avisarnos',
+                    `Agradecemos tu respuesta, ${name}. ¡Te tendremos muy presente en este día especial!`,
+                    'info'
+                );
+            }
+        });
+
+        // Toggle Panel de Administrador
+        toggleAdminBtn.addEventListener('click', () => {
+            const isHidden = adminPanel.classList.contains('hidden');
+            adminPanel.classList.toggle('hidden');
+            adminChevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+            if (isHidden) {
+                renderAdminList();
+            }
+        });
+
+        // Renderizar lista y estadísticas
+        function renderAdminList() {
+            const list = getResponses();
+            const confirmados = list.filter(item => item.status === 'confirmado');
+            const declinados = list.filter(item => item.status === 'declinado');
+            const totalPersonas = confirmados.reduce((acc, item) => acc + (item.count || 1), 0);
+
+            statConfirmados.textContent = confirmados.length;
+            statDeclinados.textContent = declinados.length;
+            statPersonas.textContent = totalPersonas;
+
+            if (list.length > 0) {
+                btnClearAll.classList.remove('hidden');
+            } else {
+                btnClearAll.classList.add('hidden');
+            }
+
+            if (list.length === 0) {
+                rsvpListEl.innerHTML = `
+                    <div class="text-center py-6 text-xs text-texto-oscuro/50 italic">
+                        Aún no hay respuestas registradas.
+                    </div>
+                `;
+                return;
+            }
+
+            rsvpListEl.innerHTML = list.map(item => {
+                const isConfirmed = item.status === 'confirmado';
+                const badgeClasses = isConfirmed
+                    ? 'bg-verde-salvia/20 text-verde-oscuro border-verde-salvia/40'
+                    : 'bg-rosa-palo/30 text-rosa-empolvado border-rosa-empolvado/40';
+                const badgeText = isConfirmed
+                    ? `Asiste (${item.count})`
+                    : 'No asiste';
+
+                return `
+                    <div class="bg-crema/50 border border-dorado/15 rounded-xl p-3 flex flex-col gap-1">
+                        <div class="flex items-start justify-between gap-2">
+                            <span class="font-medium text-sm text-texto-oscuro">${escapeHtml(item.name)}</span>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border shrink-0 ${badgeClasses}">${badgeText}</span>
+                        </div>
+                        ${item.message ? `<p class="text-xs text-texto-oscuro/75 italic">"${escapeHtml(item.message)}"</p>` : ''}
+                        <span class="text-[10px] text-texto-oscuro/45">${item.date}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // Generar texto formateado del listado
+        function buildFormattedList() {
+            const list = getResponses();
+            const confirmados = list.filter(item => item.status === 'confirmado');
+            const declinados = list.filter(item => item.status === 'declinado');
+            const totalPersonas = confirmados.reduce((acc, item) => acc + (item.count || 1), 0);
+
+            let text = `LISTADO DE ASISTENCIA - BAUTIZO DE GABRIELA SOFÍA\n`;
+            text += `Fecha: Domingo 3 de enero de 2027 | 2:00 pm | Iglesia San Pedro Claver\n`;
+            text += `--------------------------------------------------\n`;
+            text += `RESUMEN:\n`;
+            text += `- Confirmados (grupos): ${confirmados.length}\n`;
+            text += `- Total de personas que asisten: ${totalPersonas}\n`;
+            text += `- No podrán asistir: ${declinados.length}\n`;
+            text += `--------------------------------------------------\n\n`;
+
+            if (list.length === 0) {
+                text += `Aún no hay respuestas registradas.\n`;
+                return text;
+            }
+
+            text += `DETALLE DE RESPUESTAS:\n`;
+            list.forEach((item, index) => {
+                const estado = item.status === 'confirmado'
+                    ? `CONFIRMA (${item.count} ${item.count === 1 ? 'persona' : 'personas'})`
+                    : `NO ASISTE`;
+                text += `${index + 1}. ${item.name} - ${estado}\n`;
+                if (item.message) {
+                    text += `   Mensaje: "${item.message}"\n`;
+                }
+            });
+
+            return text;
+        }
+
+        // Enviar listado a Gmail
+        btnSendGmail.addEventListener('click', () => {
+            const toEmail = adminEmailInput.value.trim();
+            const subject = 'Listado de asistencia - Bautizo de Gabriela Sofía';
+            const body = buildFormattedList();
+
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(toEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+
+            showToast(
+                'Abriendo Gmail',
+                'Se preparó tu listado completo listo para enviar.',
+                'info'
+            );
+        });
+
+        // Copiar listado usando document.execCommand('copy') para máxima compatibilidad
+        btnCopyList.addEventListener('click', () => {
+            const text = buildFormattedList();
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('¡Listado copiado!', 'Ya puedes pegarlo donde desees (WhatsApp, notas o correo).', 'success');
+            } catch (err) {
+                showToast('No se pudo copiar', 'Por favor intenta de nuevo.', 'info');
+            }
+            document.body.removeChild(textarea);
+        });
+
+        // Limpiar lista
+        btnClearAll.addEventListener('click', () => {
+            saveResponses([]);
+            renderAdminList();
+            showToast('Lista limpia', 'Se han eliminado las respuestas guardadas localmente.', 'info');
+        });
+
+        // Render inicial
+        renderAdminList();
+    </script>
+</body>
+</html>
